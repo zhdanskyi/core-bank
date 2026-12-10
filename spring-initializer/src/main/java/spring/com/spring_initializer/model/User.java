@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -15,12 +18,19 @@ import lombok.Setter;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long user_id;
     @Column(nullable = false)
-    private String name;
-
-
-
+    private String userNif;
+    @Column(nullable = false)
+    private String userName;
+    @Column(nullable = false)
+    private String userSurname;
+    @Column(nullable = false)
+    private String userMail;
+    @Column(nullable = false)
+    private String userPasswordHash;
+    @OneToMany(mappedBy = "users",fetch = FetchType.LAZY)
+    private List<Account> accounts = new ArrayList<>();
 
 }
 
